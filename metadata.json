@@ -1,0 +1,6 @@
+{
+  "name": "Kai Browser",
+  "description": "Fast, minimal, secure Android web browser with tab hibernation, reader mode, custom fonts, userscript extensions, download manager, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

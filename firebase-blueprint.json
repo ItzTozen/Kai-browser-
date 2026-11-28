@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Synced Kai Browser user preferences, theme palette, typography, search engine, and privacy shield configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address." },
+        "accentTheme": { "type": "string", "enum": ["CRIMSON", "CYAN", "AMETHYST", "EMERALD", "AMBER", "ROSE"] },
+        "appFont": { "type": "string", "enum": ["VAZIRMATN", "PLUS_JAKARTA", "SPACE_GROTESK", "JETBRAINS_MONO"] },
+        "searchEngine": { "type": "string", "enum": ["GOOGLE", "DUCKDUCKGO", "BING", "BRAVE", "STARTPAGE", "ECOSIA", "WIKIPEDIA", "YOUTUBE"] },
+        "layoutDir": { "type": "string", "enum": ["AUTO", "RTL", "LTR"] },
+        "adBlockEnabled": { "type": "boolean" },
+        "httpsOnlyEnabled": { "type": "boolean" },
+        "dnsLeakProtection": { "type": "boolean" },
+        "webRtcBlockEnabled": { "type": "boolean" },
+        "sleepTabsAfterMinutes": { "type": "integer" },
+        "injectFontToWeb": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "accentTheme", "appFont", "searchEngine", "layoutDir", "adBlockEnabled", "httpsOnlyEnabled", "dnsLeakProtection", "webRtcBlockEnabled", "sleepTabsAfterMinutes", "injectFontToWeb", "createdAt", "updatedAt"]
+    },
+    "BookmarkItem": {
+      "title": "BookmarkItem",
+      "description": "Synced speed-dial shortcut or Opera-style sidebar pin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "category": { "type": "string" },
+        "pinnedToSidebar": { "type": "boolean" },
+        "accentHex": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "url", "category", "pinnedToSidebar", "accentHex", "createdAt", "updatedAt"]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "Synced search query and page visit history entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "searchQuery": { "type": "string" },
+        "engineName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "url", "searchQuery", "engineName", "createdAt", "updatedAt"]
+    },
+    "SavedCredential": {
+      "title": "SavedCredential",
+      "description": "Synced password vault entry with obfuscated/encrypted secret.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "siteName": { "type": "string" },
+        "siteUrl": { "type": "string" },
+        "username": { "type": "string" },
+        "secretValue": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "siteName", "siteUrl", "username", "secretValue", "notes", "createdAt", "updatedAt"]
+    },
+    "BrowserExtension": {
+      "title": "BrowserExtension",
+      "description": "Synced JavaScript/CSS userscript extension.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "scriptBody": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "matchHost": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "description", "scriptBody", "enabled", "matchHost", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user browser profile and preferences."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/BookmarkItem" },
+      "description": "User synced speed-dial cards and sidebar shortcuts."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/HistoryEntry" },
+      "description": "User synced browsing and search history."
+    },
+    "/users/{userId}/passwords/{passwordId}": {
+      "schema": { "$ref": "#/entities/SavedCredential" },
+      "description": "User synced password vault credentials."
+    },
+    "/users/{userId}/extensions/{extensionId}": {
+      "schema": { "$ref": "#/entities/BrowserExtension" },
+      "description": "User synced browser userscript extensions."
+    }
+  }
+}
